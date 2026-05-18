@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Experience | {{ site_name }}{% endblock %}
+
+{% block banner %}
+<h1>Our Experience</h1>
+<p>A journey through years of professional photography — from early beginnings to industry recognition.</p>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2>Professional Journey</h2>
+        <p>Each role has shaped our creative vision and technical expertise in photography.</p>
+    </div>
+
+    <div class="experience-grid">
+        {% for exp in experiences %}
+        <div class="experience-card reveal">
+            <div class="exp-header">
+                <div>
+                    <div class="exp-role">{{ exp.role }}</div>
+                    <div class="exp-company">{{ exp.company }}</div>
+                </div>
+                <span class="exp-duration">{{ exp.duration }}</span>
+            </div>
+            <p class="exp-description">{{ exp.description }}</p>
+            {% if exp.tags %}
+            <div class="exp-tags">
+                {% for tag in exp.tags.split(',') %}
+                <span class="exp-tag">{{ tag.strip() }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <p>No experience entries yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% if achievements %}
+<section class="section">
+    <div class="section-header">
+        <h2>Awards & Recognition</h2>
+        <p>Milestones that reflect dedication, creativity, and professional excellence.</p>
+    </div>
+
+    <div class="timeline">
+        {% for achievement in achievements %}
+        <div class="timeline-item reveal">
+            <h3>{{ achievement.title }}</h3>
+            <h4>{{ achievement.organization }} — {{ achievement.year }}</h4>
+            <p>{{ achievement.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

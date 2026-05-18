@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel | {{ site_name }}{% endblock %}
+
+{% block banner %}
+<h1>Admin Panel</h1>
+<p>A secure area where administrators can manage portfolio items and view client messages stored in the database.</p>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    {% if not session.get('admin_logged_in') %}
+    <div class="card-panel narrow-panel">
+        <h2>Admin Login</h2>
+        <form method="POST" class="contact-form">
+            <input type="hidden" name="form_type" value="login">
+            <input type="text" name="username" placeholder="Admin Username" required>
+            <input type="password" name="password" placeholder="Admin Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p class="small-note"><strong>Default login:</strong> admin / admin123</p>
+    </div>
+    {% else %}
+
+    <div class="admin-header">
+        <h2>Welcome, {{ session.get('admin_username') }}</h2>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="card-panel">
+        <h2>Add Portfolio Item</h2>
+        <form method="POST" class="contact-form">
+            <input type="hidden" name="form_type" value="add_portfolio">
+            <input type="text" name="title" placeholder="Project Title" required>
+            <input type="text" name="category" placeholder="Category" required>
+            <textarea name="description" rows="5" placeholder="Project Description" required></textarea>
+            <input type="text" name="image_url" placeholder="Image URL" required>
+            <button type="submit">Add Portfolio Item</button>
+        </form>
+    </div>
+
+    <div class="card-panel">
+        <h2>Manage Portfolio Items</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Image URL</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in portfolio_items %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.title }}</td>
+                        <td>{{ item.category }}</td>
+                        <td class="url-cell">{{ item.image_url }}</td>
+                        <td>
+                            <a href="{{ url_for('admin') }}?delete={{ item.id }}" class="delete-btn" onclick="return confirm('Delete this portfolio item?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No portfolio items found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card-panel">
+        <h2>Client Messages</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in contact_messages %}
+                    <tr>
+                        <td>{{ msg.full_name }}</td>
+                        <td>{{ msg.email }}</td>
+                        <td>{{ msg.phone }}</td>
+                        <td>{{ msg.subject }}</td>
+                        <td>{{ msg.message }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No messages available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | {{ site_name }}{% endblock %}
+
+{% block banner %}
+<h1>Get in Touch</h1>
+<p>Reach out for inquiries, bookings, collaborations, or photography services.</p>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="two-column-layout">
+        <!-- Contact Information Panel -->
+        <div class="contact-details card-panel reveal">
+            <h2>Contact Information</h2>
+
+            <div class="contact-item">
+                <div class="contact-icon">&#9993;</div>
+                <div class="contact-item-text">
+                    <div class="ci-label">Email</div>
+                    <div class="ci-value">hello@boundlessmoments.com</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">&#9742;</div>
+                <div class="contact-item-text">
+                    <div class="ci-label">Phone</div>
+                    <div class="ci-value">+977 9800000000</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">&#9872;</div>
+                <div class="contact-item-text">
+                    <div class="ci-label">Location</div>
+                    <div class="ci-value">Kathmandu, Nepal</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">&#10003;</div>
+                <div class="contact-item-text">
+                    <div class="ci-label">Availability</div>
+                    <div class="ci-value">Open for bookings and collaborations</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form Panel -->
+        <div class="card-panel reveal delay-1">
+            <h2>Send an Inquiry</h2>
+            <form method="POST" class="contact-form">
+                <input type="text" name="full_name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="text" name="phone" placeholder="Phone Number">
+                <input type="text" name="subject" placeholder="Subject" required>
+                <textarea name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                <button type="submit">Submit Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

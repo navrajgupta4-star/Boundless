@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Skills | {{ site_name }}{% endblock %}
+
+{% block banner %}
+<h1>Technical Skills</h1>
+<p>Our team's core strengths in delivering exceptional photography services.</p>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2>Professional Skills</h2>
+        <p>Proficiency levels across key photography and post-production disciplines.</p>
+    </div>
+
+    <div class="skills-wrapper">
+        {% if skills_list %}
+            {% for skill in skills_list %}
+            <div class="skill-card reveal">
+                <div class="skill-head">
+                    <h3>{{ skill.name }}</h3>
+                    <span>{{ skill.proficiency }}%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" data-width="{{ skill.proficiency }}" style="width: 0%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No skills available.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h2>Awards & Accomplishments</h2>
+        <p>Recognition earned through creativity, dedication, and professional excellence.</p>
+    </div>
+
+    <div class="timeline">
+        {% if achievements %}
+            {% for achievement in achievements %}
+            <div class="timeline-item reveal">
+                <h3>{{ achievement.title }}</h3>
+                <h4>{{ achievement.organization }} — {{ achievement.year }}</h4>
+                <p>{{ achievement.description }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No achievements available.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
